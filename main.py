@@ -5,7 +5,10 @@ import argparse
 from scsa import *
 from player import *
 from mastermind import *
+from HGI_B1 import HGI_B1
 from HGI_B3 import HGI_B3
+from HGI_d3 import HGI_d3
+
 
 
 parser = argparse.ArgumentParser(description="Play a game of Mastermind.")
@@ -18,7 +21,7 @@ parser.add_argument(
     nargs="?",
     type=str,
     required=True,
-    choices=["RandomFolks", "Boring", "HGI_B3"],
+    choices=["RandomFolks", "Boring", "HGI_B1","HGI_B3", "HGI_d3"],
 )
 parser.add_argument(
     "--scsa_name",
@@ -51,9 +54,15 @@ def str_to_player(player_name: str) -> Player:
 
         player = Boring()
 
+    elif player_name == "HGI_B1": 
+        player = HGI_B1()   
+
     elif player_name == "HGI_B3":
 
         player = HGI_B3()
+
+    elif player_name == "HGI_d3":
+       player = HGI_d3()    
 
     else:
 
