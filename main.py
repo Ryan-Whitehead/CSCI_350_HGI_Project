@@ -6,7 +6,9 @@ from scsa import *
 from player import *
 from mastermind import *
 from HGI_B1 import HGI_B1
+from HGI_B2 import HGI_B2
 from HGI_B3 import HGI_B3
+from HGI_B4 import HGI_B4
 from HGI_d3 import HGI_d3
 
 
@@ -21,7 +23,7 @@ parser.add_argument(
     nargs="?",
     type=str,
     required=True,
-    choices=["RandomFolks", "Boring", "HGI_B1","HGI_B3", "HGI_d3"],
+    choices=["RandomFolks", "Boring", "HGI_B1","HGI_B2","HGI_B3", "HGI_B4","HGI_d3"],
 )
 parser.add_argument(
     "--scsa_name",
@@ -57,9 +59,15 @@ def str_to_player(player_name: str) -> Player:
     elif player_name == "HGI_B1": 
         player = HGI_B1()   
 
+    elif player_name == "HGI_B2":
+        player = HGI_B2()
+
     elif player_name == "HGI_B3":
 
         player = HGI_B3()
+
+    elif player_name == "HGI_B4":
+        player = HGI_B4()
 
     elif player_name == "HGI_d3":
        player = HGI_d3()    
