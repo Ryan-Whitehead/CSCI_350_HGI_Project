@@ -1,0 +1,10 @@
+Player: HGI_d4
+SCSA Name: TwoColor
+Game: 10 Pegs 8 Colors
+Rounds: 100 out of 100
+Results: {Wins: 100, Losses: 0, Failures: 0, Score: 14507.942892189807}
+Player: HGI_d4
+SCSA Name: UsuallyFewer
+Game: 10 Pegs 8 Colors
+Rounds: 100 out of 100
+Results: {Wins: 99, Losses: 1, Failures: 0, Score: 13765.547500666047}
