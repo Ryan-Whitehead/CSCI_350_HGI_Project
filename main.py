@@ -2,6 +2,7 @@
 # See example.ipynb for other ways to use the Mastermind representation.
 
 import argparse
+import os
 from scsa import *
 from player import *
 from mastermind import *
@@ -11,6 +12,29 @@ from HGI_B3 import HGI_B3
 from HGI_B4 import HGI_B4
 from HGI_d3 import HGI_d3
 from HGI_d4 import HGI_d4
+
+
+MYSTERY = ["mystery1", "mystery2", "mystery3", "mystery4", "mystery5"]
+
+
+class MysterySCSA(SCSA):
+    """Gets the mystery codes txt and makes them usuable in a tournament"""
+
+    def __init__(self, name: str, folder: str = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Mystery codes")):
+        self.name = name
+        with open(os.path.join(folder, f"{name}_5_7.txt")) as f:
+            self.codes = [line.strip() for line in f if line.strip()]
+        self.next = 0
+
+    def generate_codes(self, length, colors, num_codes=1):
+        if self.next + num_codes > len(self.codes):
+            raise ValueError(
+                f"{self.name} has only {len(self.codes)} codes; use --num_rounds {len(self.codes)} or fewer."
+            )
+        out = self.codes[self.next : self.next + num_codes]
+        self.next += num_codes
+        return out
+
 
 
 
@@ -40,7 +64,7 @@ parser.add_argument(
         "FirstLast",
         "UsuallyFewer",
         "PreferFewer",
-    ],
+    ] + MYSTERY,
 )
 parser.add_argument("--num_rounds", nargs="?", type=int, required=True)
 
@@ -116,6 +140,9 @@ def str_to_scsa(scsa_name: str) -> SCSA:
     elif scsa_name == "PreferFewer":
 
         scsa = PreferFewer()
+
+    elif scsa_name in MYSTERY:
+        scsa = MysterySCSA(scsa_name)
 
     else:
 

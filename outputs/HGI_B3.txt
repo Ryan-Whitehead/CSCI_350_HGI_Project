@@ -8,3 +8,33 @@ SCSA Name: FirstLast
 Game: 6 Pegs 4 Colors
 Rounds: 100 out of 100
 Results: {Wins: 91, Losses: 9, Failures: 0, Score: 2622.7287981953104}
+
+Player: HGI_B3
+SCSA Name: mystery1
+Game: 7 Pegs 5 Colors
+Rounds: 200 out of 200
+Results: {Wins: 139, Losses: 61, Failures: 0, Score: 5085.1979658582695}
+
+Player: HGI_B3
+SCSA Name: mystery2
+Game: 7 Pegs 5 Colors
+Rounds: 200 out of 200
+Results: {Wins: 111, Losses: 89, Failures: 0, Score: 2965.3391182052396}
+
+Player: HGI_B3
+SCSA Name: mystery3
+Game: 7 Pegs 5 Colors
+Rounds: 200 out of 200
+Results: {Wins: 120, Losses: 80, Failures: 0, Score: 4197.5967987728945}
+
+Player: HGI_B3
+SCSA Name: mystery4
+Game: 7 Pegs 5 Colors
+Rounds: 200 out of 200
+Results: {Wins: 200, Losses: 0, Failures: 0, Score: 10238.674856713853}
+
+Player: HGI_B3
+SCSA Name: mystery5
+Game: 7 Pegs 5 Colors
+Rounds: 200 out of 200
+Results: {Wins: 74, Losses: 126, Failures: 0, Score: 3167.172874946762}
