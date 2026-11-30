@@ -9,6 +9,8 @@ from player import Player
 MAX_FULL_LIST = 300_000
 ROUND_BUDGET = 4.5 
 RESTART_SLICE = 0.30
+MAX_BAD_RESTARTS = 5
+GIVE_UP_AFTER_FRAC = 0.6
 
 
 def feedback(guess, secret):
@@ -148,15 +150,15 @@ def search_for_consistent_code(board_length, colors, history, tried, deadline):
         attempt_deadline = min(deadline, time.time() + RESTART_SLICE)
         start = [random.choice(colors) for _ in range(board_length)]
         code, v = hill_climb(start, colors, history, attempt_deadline)
-
+ 
         if v == 0 and code not in tried:
-            return code
+            return code, 0
         if best_v is None or v < best_v:
             best_code, best_v = code, v
-
+ 
     if best_code is not None and best_code not in tried:
-        return best_code
-    return ''.join(random.choice(colors) for _ in range(board_length))
+        return best_code, best_v
+    return ''.join(random.choice(colors) for _ in range(board_length)), best_v
 
 
 class HGI_d4(Player):
@@ -173,6 +175,9 @@ class HGI_d4(Player):
         self.tried = set()
         self.last_guess = None
         self.round_start = time.time()
+        self.best_violation_seen = None
+        self.stalled_restarts = 0
+        self.give_up = False
 
     def make_guess(self, board_length, colors, scsa_name, last_response):
         exact, other, guess_number = last_response
@@ -203,17 +208,26 @@ class HGI_d4(Player):
                 # Known list ran out, switch to search using everything learned so far.
                 self.mode = "search"
 
-        if self.mode == "search":
+        if self.mode == "search" and not self.give_up:
             time_left = deadline - time.time()
             if time_left > 0.05:
                 slice_deadline = time.time() + min(RESTART_SLICE, time_left / 6.0)
-                guess = search_for_consistent_code(
+                guess, v = search_for_consistent_code(
                     board_length, colors, self.history, self.tried, slice_deadline
                 )
+                elapsed_frac = (time.time() - self.round_start) / ROUND_BUDGET
+                if self.best_violation_seen is None or v < self.best_violation_seen:
+                    self.best_violation_seen = v
+                    self.stalled_restarts = 0
+                else:
+                    self.stalled_restarts += 1
+                if elapsed_frac >= GIVE_UP_AFTER_FRAC and self.stalled_restarts >= MAX_BAD_RESTARTS:
+                    self.give_up = True
             else:
                 guess = colors[0] * board_length
-
+        elif self.mode == "search" and self.give_up:
+            guess = colors[0] * board_length
+ 
         self.tried.add(guess)
         self.last_guess = guess
-        return guess        
-        
+        return guess
